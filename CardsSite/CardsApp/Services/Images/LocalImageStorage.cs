@@ -2,9 +2,16 @@ namespace CardsApp.Services.Images;
 
 public class LocalImageStorage : IImageStorage
 {
+    ///<value>
+    /// Максимальный размер изображения
+    /// </value>
     public const long MaxSize = 5 * 1024 * 1024;
     private readonly string _root = Path.Combine(AppContext.BaseDirectory, "static", "uploads");
 
+    /// <value>
+    /// Словарь форматов. Ключ - content_type, 
+    /// значение - кортеж с расширением файла и магическими байтами формата
+    /// </value>
     private static readonly Dictionary<string, (string Extension, byte[] Signature)> Formats = new()
     {
         ["image/png"] = (".png", [0x89, 0x50, 0x4E, 0x47]),
@@ -46,6 +53,8 @@ public class LocalImageStorage : IImageStorage
             return;
         var fileName = Path.GetFileName(url);
         var fullPath = Path.Combine(_root, fileName);
+
+        
         if (ValidationRules.ImageUrl().IsMatch("/uploads/" + fileName) && File.Exists(fullPath))
             File.Delete(fullPath);
     }

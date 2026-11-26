@@ -17,7 +17,7 @@ public interface IRepository<T> where T : class, IEntity, new()
 /// <summary>
 /// Реализация репозитория поверх IOrmContext.
 /// ORM умеет выбирать только все строки таблицы, поэтому поиск по Id и фильтрация
-/// выполняются в памяти — для каталога из десятков карточек этого достаточно.
+/// выполняются в памяти.
 /// </summary>
 public class OrmRepository<T> : IRepository<T> where T : class, IEntity, new()
 {

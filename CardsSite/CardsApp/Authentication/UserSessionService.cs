@@ -10,7 +10,7 @@ public sealed class UserSessionService : IUserSessionService
 {
     private static readonly TimeSpan DefaultSessionLifetime = TimeSpan.FromMinutes(30);
     private const int DefaultMaxSessionsPerUser = 5;
-
+    /// <value>Словарь sessionInfo по ключам sessionId</value>
     private readonly ConcurrentDictionary<string, SessionInfo> _sessions = new();
     private readonly int _maxSessionsPerUser;
 
@@ -128,6 +128,7 @@ public sealed class UserSessionService : IUserSessionService
     /// </summary>
     private void RemoveExcessSessions(int userId)
     {
+        // список пар session_id-session_Info для одного пользователя, отсортированный по дате истечения срока сессии
         var userSessions = _sessions
             .Where(pair => pair.Value.UserId == userId)
             .OrderBy(pair => pair.Value.ExpiresAt)   // раньше истекает = дольше не было активности
