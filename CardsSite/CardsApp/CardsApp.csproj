@@ -12,8 +12,6 @@
     <ProjectReference Include="..\MiniHttpServer.ORM\MiniHttpServer.ORM.csproj" />
   </ItemGroup>
 
-  <!-- Шаблоны, статика и настройки копируются рядом с exe:
-       фреймворк ищет их относительно AppContext.BaseDirectory. -->
   <ItemGroup>
     <None Include="Templates\**\*" CopyToOutputDirectory="PreserveNewest" />
     <None Include="static\**\*" Exclude="static\uploads\**\*" CopyToOutputDirectory="PreserveNewest" />

@@ -1,9 +1,7 @@
 -- Файл в UTF-8: кодировка задаётся явно, чтобы psql в консоли Windows (WIN1251/CP866)
 SET client_encoding = 'UTF8';
 
--- Схема базы данных Light Cone Wiki (PostgreSQL).
--- Имена таблиц и столбцов без кавычек (в нижнем регистре): ORM сопоставляет
--- свойства моделей со столбцами без учёта регистра (ImageUrl -> imageurl).
+
 
 DROP TABLE IF EXISTS superimpositions;
 DROP TABLE IF EXISTS lightconestats;
