@@ -6,7 +6,7 @@ namespace CardsApp.Services.Security;
 public class Pbkdf2PasswordHasher : IPasswordHasher
 {
     private const string Prefix = "pbkdf2-sha256";
-    private const int Iterations = 100_000;
+    private const int Iterations = 100000;
     private const int SaltSize = 16;
     private const int HashSize = 32;
 

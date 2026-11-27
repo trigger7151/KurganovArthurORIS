@@ -1,5 +1,4 @@
-# Сборка из папки CardsSite (родительской для CardsApp), потому что CardsApp
-# ссылается на соседние проекты фреймворка, ORM и шаблонизатора.
+
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
