@@ -9,12 +9,12 @@ public class LocalImageStorage : IImageStorage
     private readonly string _root = Path.Combine(AppContext.BaseDirectory, "static", "uploads");
 
     /// <value>
-    /// Словарь форматов. Ключ - content_type, 
+    /// Словарь форматов. Ключ - формат, 
     /// значение - кортеж с расширением файла и магическими байтами формата
     /// </value>
     private static readonly Dictionary<string, (string Extension, byte[] Signature)> Formats = new()
     {
-        ["image/png"] = (".png", [0x89, 0x50, 0x4E, 0x47]),
+        ["image/png"] = (".png", [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0xA]),
         ["image/jpeg"] = (".jpg", [0xFF, 0xD8, 0xFF]),
         ["image/webp"] = (".webp", [0x52, 0x49, 0x46, 0x46]),
     };
