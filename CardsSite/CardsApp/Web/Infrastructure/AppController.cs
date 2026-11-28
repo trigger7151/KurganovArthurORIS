@@ -18,7 +18,6 @@ public abstract class AppController : ControllerBase
     protected CancellationToken Ct => Token ?? CancellationToken.None;
     protected HttpListenerRequest Request => Context!.Request;
 
-    // ---------- Результаты ----------
 
     protected IHttpResult View(string viewPath, object model, string title, int statusCode = 200,
         IReadOnlyDictionary<string, string>? raw = null, string[]? scripts = null, string bodyClass = "",
@@ -96,7 +95,6 @@ public abstract class AppController : ControllerBase
         => Context!.Response.AppendHeader("Set-Cookie",
             $"{AuthenticationDefaults.SessionCookieName}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0");
 
-    // ---------- Данные формы ----------
 
     /// <summary>Все параметры запроса: строка запроса + тело формы (через ParameterBinder фреймворка).</summary>
     protected Task<NameValueCollection> ReadFormAsync() => ParameterBinder.GetRequestParametersAsync(Request);
