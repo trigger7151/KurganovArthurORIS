@@ -1,0 +1,16 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C#: DotAndGame.Server [DotAndGame.Server]",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "D:\\КФУ\\2 курс\\Орис\\1 сем\\дз (последняя версия)\\KurganovArthurORIS\\Homework_11\\DotAndGame.Server\\DotAndGame.Server.csproj",
+            "launchProfileName": "DotAndGame.Server",
+            "launchConfigurationId": "DotAndGame.Server"
+        }
+    ]
+}

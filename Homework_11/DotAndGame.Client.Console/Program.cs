@@ -1,23 +1,12 @@
 ﻿using System.Net.Sockets;
 namespace Client;
 
-class Client
-{
-    string host = "127.0.0.1";
-    int Port = 8888;
-    TcpClient client = new TcpClient();
-    string? userName = Console.ReadLine();
-    StreamReader? Reader = null;
-    StreamWriter? Writer = null;
-    
-}
-
 class Program
 {
     static async Task Main(string[] args)
     {
         string host = "127.0.0.1";
-        int port = 7888;
+        int port = 8888;
         using TcpClient client = new TcpClient();
         Console.Write("Введите свое имя: ");
         string? userName = Console.ReadLine();
