@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DotAndGame.MainPage"
+    Title="DotAndGame">
+
+    <Grid ColumnDefinitions="2*,*"
+      ColumnSpacing="10">
+
+        <!-- Игровое поле -->
+        <GraphicsView
+        x:Name="GameGraphicsView"
+        Grid.Column="0"
+        BackgroundColor="White"
+        StartInteraction="GameGraphicsView_StartInteraction" />
+
+        <!-- Список игроков -->
+        <VerticalStackLayout
+        Grid.Column="1"
+        Spacing="10">
+
+            <Label
+            Text="Игроки"
+            FontSize="20"
+            FontAttributes="Bold" />
+
+            <CollectionView
+            x:Name="PlayersCollectionView">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label
+                        Text="{Binding Name}"
+                        FontSize="16"
+                        Padding="5" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+
+</ContentPage>
