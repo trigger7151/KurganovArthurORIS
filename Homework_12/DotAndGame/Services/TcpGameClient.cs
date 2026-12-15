@@ -1,4 +1,4 @@
-﻿using DotAndGame.Models;
+﻿using DotAndGame.Shared.Models;
 using System;
 using System.Collections.Generic;
 using System.Net.Sockets;
@@ -7,11 +7,12 @@ using System.Text.Json;
 
 namespace DotAndGame.Services
 {
-    class TcpGameClient
+    class TcpGameClient: IDisposable
     {
         private TcpClient? _client;
         private StreamReader? _reader;
         private StreamWriter? _writer;
+        public event Action<GameMessage>? MessageReceived;
 
         public async Task ConnectAsync(
         string host,
@@ -58,9 +59,64 @@ namespace DotAndGame.Services
             }
         }
 
-        private object ReceiveMessagesAsync()
+        private async Task ReceiveMessagesAsync()
         {
-            throw new NotImplementedException();
+            try
+            {
+                while (_reader is not null)
+                {
+                    string? messageJson =
+                        await _reader.ReadLineAsync();
+
+                    if (messageJson is null)
+                    {
+                        break;
+                    }
+
+                    var messageModel = JsonSerializer.Deserialize<GameMessage>(messageJson);
+                    if (messageModel is not null)
+                        MessageReceived?.Invoke(messageModel);
+                }
+            }
+            catch (IOException)
+            {
+                // MessageReceived?.Invoke(
+                //     "Соединение с сервером прервано.");
+            }
+            catch (ObjectDisposedException)
+            {
+                // Соединение закрыто пользователем.
+            }
+            finally
+            {
+                Dispose();
+                // MessageReceived?.Invoke("Соединение с сервером прервано.");
+            }
+        }
+
+        public async Task SendPointAsync(float x, float y)
+        {
+            var message = new GameMessage
+            {
+                Type = "PlacePoint",
+                X = x,
+                Y = y
+            };
+
+            string json = JsonSerializer.Serialize(message);
+
+            await _writer!.WriteLineAsync(json);
+        }
+
+        public void Dispose()
+        {
+            _reader?.Dispose();
+            _writer?.Dispose();
+            _client?.Dispose();
+
+            _reader = null;
+            _writer = null;
+            _client = null;
         }
     }
 }

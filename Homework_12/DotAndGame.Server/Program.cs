@@ -11,6 +11,8 @@ class ServerObject
     TcpListener tcpListener = new TcpListener(IPAddress.Any, 8888);
     private List<PlayerObject> players = new List<PlayerObject>();
     private readonly object _lock = new();
+    private readonly List<GamePoint> _points = new();
+
     protected internal async Task ListenConnectionsAsync()
     {
         try
@@ -47,15 +49,27 @@ class ServerObject
     internal async Task RegisterPlayerAsync(PlayerObject player)
     {
         List<Player>? playerModels;
+        List<GamePoint> pointsSnapshot;
         lock (_lock)
         {
             playerModels = players.Select(p => new Player() { Id = p.PlayerId, Name = p.Name }).ToList();
+            pointsSnapshot = _points.ToList();
         }
+        var stateMessage = new GameMessage
+        {
+            Type = "GameState",
+            Players = playerModels,
+            Points = pointsSnapshot
+        };
+        await player.Writer.WriteLineAsync(JsonSerializer.Serialize(stateMessage));
+        await player.Writer.FlushAsync();
 
         var messageModel = new GameMessage() { Type = "Players", Players = playerModels };
         var messageJson = JsonSerializer.Serialize(messageModel);
 
         await BroadcastMessageAsync(messageJson);
+
+
     }
 
     internal async Task BroadcastMessageAsync(string json)
@@ -94,6 +108,24 @@ class ServerObject
         var gameMessageModel = new GameMessage() { Type = "Players", Players = playerModels };
         var gameMessageJson = JsonSerializer.Serialize(gameMessageModel);
         await BroadcastMessageAsync(gameMessageJson);
+    }
+
+    internal async Task AddPointAsync(GamePoint point)
+    {
+        lock (_lock)
+        {
+            _points.Add(point);
+        }
+
+        var response = new GameMessage()
+        {
+            Type = "PointAdded",
+            PlayerId = point.PlayerId,
+            X = point.X,
+            Y = point.Y,
+        };
+        var responseJson = JsonSerializer.Serialize(response);
+        await BroadcastMessageAsync(responseJson);
     }
 }
 class PlayerObject
@@ -163,12 +195,22 @@ class PlayerObject
                 throw new IOException("Соединение было разорвано");
             if (gameMessageModel.Type != "PlacePoint")
                 continue;
+            if (!float.IsFinite(gameMessageModel.X) ||
+                !float.IsFinite(gameMessageModel.Y) ||
+                gameMessageModel.X < 0 || gameMessageModel.X > 1 ||
+                gameMessageModel.Y < 0 || gameMessageModel.Y > 1)
+            {
+                continue;
+            }
 
-            gameMessageModel.Type = "PointAdded";
-            gameMessageModel.PlayerId = PlayerId;
+            var point = new GamePoint
+            {
+                X = gameMessageModel.X,
+                Y = gameMessageModel.Y,
+                PlayerId = PlayerId
+            };
 
-            var responseJson = JsonSerializer.Serialize(gameMessageModel);
-            await server.BroadcastMessageAsync(responseJson);
+            await server.AddPointAsync(point);
         }
     }
 

@@ -6,41 +6,70 @@
     x:Class="DotAndGame.MainPage"
     Title="DotAndGame">
 
-    <Grid ColumnDefinitions="2*,*"
-      ColumnSpacing="10">
-
-        <!-- Игровое поле -->
-        <GraphicsView
-        x:Name="GameGraphicsView"
-        Grid.Column="0"
-        BackgroundColor="White"
-        StartInteraction="GameGraphicsView_StartInteraction" />
-
-        <!-- Список игроков -->
+    <Grid Padding="20">
+        
+        <!-- Экран подключения -->
         <VerticalStackLayout
-        Grid.Column="1"
-        Spacing="10">
+            x:Name="LoginLayout"
+            Spacing="15"
+            VerticalOptions="Center">
 
             <Label
-            Text="Игроки"
-            FontSize="20"
-            FontAttributes="Bold" />
+                Text="DotAndGame"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
 
-            <CollectionView
-            x:Name="PlayersCollectionView">
+            <Entry
+                x:Name="UserNameEntry"
+                Placeholder="Введите ваше имя" />
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Label
-                        Text="{Binding Name}"
-                        FontSize="16"
-                        Padding="5" />
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-
-            </CollectionView>
+            <Button
+                Text="Подключиться"
+                Clicked="ConnectButton_Clicked" />
 
         </VerticalStackLayout>
+
+        <Grid 
+            x:Name="GameLayout"
+            ColumnDefinitions="2*,*"
+            ColumnSpacing="10"
+            IsVisible="False">
+
+            <!-- Игровое поле -->
+            <GraphicsView
+                x:Name="GameGraphicsView"
+                Grid.Column="0"
+                BackgroundColor="White"
+                StartInteraction="GameGraphicsView_StartInteraction" />
+
+            <!-- Список игроков -->
+            <VerticalStackLayout
+                Grid.Column="1"
+                Spacing="10">
+
+                <Label
+                    Text="Игроки"
+                    FontSize="20"
+                    FontAttributes="Bold" />
+
+                <CollectionView
+                    x:Name="PlayersCollectionView">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label
+                                Text="{Binding Name}"
+                                FontSize="16"
+                                Padding="5" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+
+        </Grid>
 
     </Grid>
 
