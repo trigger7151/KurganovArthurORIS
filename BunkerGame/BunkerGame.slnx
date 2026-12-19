@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BunkerGame.Client/BunkerGame.Client.csproj" />
+  <Project Path="BunkerGame.Server/BunkerGame.Server.csproj" />
+  <Project Path="BunkerGame.Shared/BunkerGame.Shared.csproj" />
+</Solution>
