@@ -13,6 +13,7 @@ public partial class MainPage : ContentPage
 
     private string? _myPlayerId;
     private bool _isReady;
+    private bool _viewingGameOver;
     private GamePhase _lastPhase = GamePhase.Lobby;
 
     public ObservableCollection<ChatViewItem> ChatMessages { get; } = new();
@@ -90,6 +91,14 @@ public partial class MainPage : ContentPage
 
     private async void OnRestartRequested()
     {
+        _viewingGameOver = false;
+
+        if (_lastPhase == GamePhase.Lobby)
+        {
+            ShowView(GamePhase.Lobby);
+            return;
+        }
+
         await _client.SendRestartGameAsync();
     }
 
@@ -149,6 +158,7 @@ public partial class MainPage : ContentPage
         {
             _myPlayerId = payload.PlayerId;
             _isReady = false;
+            _viewingGameOver = false;
             _lastPhase = GamePhase.Lobby;
             ChatMessages.Clear();
             GameView.Clear();
@@ -188,13 +198,17 @@ public partial class MainPage : ContentPage
             if (state.Phase == GamePhase.Lobby)
             {
                 GameView.Clear();
-                ShowView(GamePhase.Lobby);
                 _isReady = LobbyView.UpdateState(state, _myPlayerId);
+                if (!_viewingGameOver)
+                {
+                    ShowView(GamePhase.Lobby);
+                }
                 return;
             }
 
             if (state.Phase == GamePhase.GameOver)
             {
+                _viewingGameOver = true;
                 ShowView(GamePhase.GameOver);
                 if (phaseChanged)
                 {
@@ -203,6 +217,7 @@ public partial class MainPage : ContentPage
                 return;
             }
 
+            _viewingGameOver = false;
             ShowView(state.Phase);
             GameView.UpdateState(state, _myPlayerId);
 
@@ -270,6 +285,7 @@ public partial class MainPage : ContentPage
 
         MainThread.BeginInvokeOnMainThread(async () =>
         {
+            _viewingGameOver = true;
             GameOverView.ShowResults(payload, _myPlayerId);
             ShowView(GamePhase.GameOver);
             await GameOverView.AnimateShowAsync();
@@ -344,6 +360,7 @@ public partial class MainPage : ContentPage
     {
         _myPlayerId = null;
         _isReady = false;
+        _viewingGameOver = false;
         _lastPhase = GamePhase.Lobby;
         ChatMessages.Clear();
         LobbyView.Clear();
