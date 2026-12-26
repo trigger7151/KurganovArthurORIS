@@ -1,4 +1,4 @@
-using BunkerGame.Server.Game;
+using BunkerGame.Server.Game.Outcomes;
 using BunkerGame.Shared.Protocol;
 using BunkerGame.Shared.Protocol.Payloads;
 

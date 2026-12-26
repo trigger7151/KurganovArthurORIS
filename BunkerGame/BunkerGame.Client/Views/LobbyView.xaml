@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:BunkerGame.Client.Models"
+             x:Class="BunkerGame.Client.Views.LobbyView">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          ColumnDefinitions="1.3*,*"
+          RowSpacing="10"
+          ColumnSpacing="10">
+
+        <Border Grid.Row="0"
+                Grid.ColumnSpan="2"
+                BackgroundColor="#1E293B"
+                Stroke="#334155"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 10"
+                Padding="12,8">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                    <Label Text="ЛОББИ БУНКЕРА"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#F59E0B" />
+                    <Label x:Name="LobbyStatusLabel"
+                           Text="Ожидание игроков..."
+                           FontSize="12"
+                           TextColor="#CBD5E1" />
+                </VerticalStackLayout>
+
+                <Button Grid.Column="1"
+                        Text="Выйти"
+                        BackgroundColor="#334155"
+                        TextColor="#F8FAFC"
+                        FontSize="12"
+                        CornerRadius="8"
+                        HeightRequest="34"
+                        VerticalOptions="Center"
+                        Clicked="DisconnectButton_Clicked" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                Grid.Column="0"
+                BackgroundColor="#1E293B"
+                Stroke="#334155"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 10"
+                Padding="10">
+            <Grid RowDefinitions="Auto,*" RowSpacing="8">
+                <Label Grid.Row="0"
+                       Text="Подключённые игроки"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="#F8FAFC" />
+
+                <CollectionView Grid.Row="1"
+                                x:Name="LobbyPlayersCollectionView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:PlayerViewItem">
+                            <Border Margin="0,0,0,6"
+                                    BackgroundColor="#0F172A"
+                                    Stroke="{Binding CardBorderColor}"
+                                    StrokeThickness="1.5"
+                                    StrokeShape="RoundRectangle 8"
+                                    Padding="10,7">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding DisplayName}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#F8FAFC"
+                                           VerticalTextAlignment="Center" />
+
+                                    <Border Grid.Column="1"
+                                            BackgroundColor="{Binding StatusBadgeColor}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 6"
+                                            Padding="8,3"
+                                            VerticalOptions="Center">
+                                        <Label Text="{Binding StatusText}"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="#0F172A" />
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                Grid.RowSpan="2"
+                Grid.Column="1"
+                BackgroundColor="#1E293B"
+                Stroke="#334155"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 10"
+                Padding="10">
+            <Grid RowDefinitions="Auto,*,Auto" RowSpacing="8">
+                <Label Grid.Row="0"
+                       Text="Чат комнаты"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="#F8FAFC" />
+
+                <CollectionView Grid.Row="1"
+                                x:Name="LobbyChatCollectionView">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ChatViewItem">
+                            <VerticalStackLayout Margin="0,0,0,6" Spacing="1">
+                                <Label Text="{Binding HeaderText}"
+                                       FontSize="10"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding HeaderColor}" />
+                                <Label Text="{Binding Text}"
+                                       FontSize="12"
+                                       TextColor="{Binding TextColor}" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                    <Entry x:Name="LobbyChatEntry"
+                           Grid.Column="0"
+                           Placeholder="Сообщение..."
+                           PlaceholderColor="#64748B"
+                           TextColor="#F8FAFC"
+                           BackgroundColor="#0F172A"
+                           FontSize="12"
+                           Completed="SendChatButton_Clicked" />
+
+                    <Button Grid.Column="1"
+                            Text="→"
+                            BackgroundColor="#3B82F6"
+                            TextColor="#FFFFFF"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="36"
+                            WidthRequest="44"
+                            Clicked="SendChatButton_Clicked" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Button x:Name="ReadyButton"
+                Grid.Row="2"
+                Grid.Column="0"
+                Text="Я готов"
+                BackgroundColor="#10B981"
+                TextColor="#0F172A"
+                FontAttributes="Bold"
+                FontSize="14"
+                CornerRadius="8"
+                HeightRequest="40"
+                Clicked="ReadyButton_Clicked" />
+    </Grid>
+</ContentView>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:BunkerGame.Client.Models"
+             x:Class="BunkerGame.Client.Views.GameOverView">
+
+    <Border x:Name="RootBorder"
+            BackgroundColor="#1E293B"
+            Stroke="#F59E0B"
+            StrokeThickness="2"
+            StrokeShape="RoundRectangle 14"
+            Padding="14">
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+            <VerticalStackLayout Grid.Row="0" Spacing="3">
+                <Label Text="БУНКЕР ЗАКРЫТ — ИГРА ОКОНЧЕНА"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#F59E0B"
+                       HorizontalTextAlignment="Center" />
+                <Label x:Name="GameOverSummaryLabel"
+                       FontSize="12"
+                       TextColor="#CBD5E1"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Border Grid.Column="0"
+                        BackgroundColor="#0F172A"
+                        Stroke="#10B981"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="10">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                        <Label Grid.Row="0"
+                               Text="ПОПАЛИ В БУНКЕР (ПОБЕДИТЕЛИ)"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#34D399" />
+
+                        <CollectionView Grid.Row="1"
+                                        x:Name="WinnersCollectionView">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:FinalPlayerViewItem">
+                                    <Border Margin="0,0,0,8"
+                                            BackgroundColor="#1E293B"
+                                            Stroke="#065F46"
+                                            StrokeThickness="1"
+                                            StrokeShape="RoundRectangle 8"
+                                            Padding="8">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding DisplayName}"
+                                                   FontSize="13"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#F8FAFC" />
+                                            <Label Text="{Binding AllTraitsText}"
+                                                   FontSize="11"
+                                                   TextColor="#CBD5E1" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="#0F172A"
+                        Stroke="#EF4444"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="10">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                        <Label Grid.Row="0"
+                               Text="ОСТАЛИСЬ СНАРУЖИ (ИЗГНАНЫ)"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#F87171" />
+
+                        <CollectionView Grid.Row="1"
+                                        x:Name="EliminatedCollectionView">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:FinalPlayerViewItem">
+                                    <Border Margin="0,0,0,8"
+                                            BackgroundColor="#1E293B"
+                                            Stroke="#7F1D1D"
+                                            StrokeThickness="1"
+                                            StrokeShape="RoundRectangle 8"
+                                            Padding="8">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Text="{Binding DisplayName}"
+                                                   FontSize="13"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#F8FAFC" />
+                                            <Label Text="{Binding AllTraitsText}"
+                                                   FontSize="11"
+                                                   TextColor="#CBD5E1" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <HorizontalStackLayout Grid.Row="2"
+                                   HorizontalOptions="Center"
+                                   Spacing="10">
+                <Button Text="Вернуться в лобби (Новая игра)"
+                        BackgroundColor="#F59E0B"
+                        TextColor="#0F172A"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        CornerRadius="8"
+                        HeightRequest="38"
+                        Padding="16,0"
+                        Clicked="RestartGameButton_Clicked" />
+
+                <Button Text="Выйти"
+                        BackgroundColor="#334155"
+                        TextColor="#F8FAFC"
+                        FontSize="13"
+                        CornerRadius="8"
+                        HeightRequest="38"
+                        Padding="16,0"
+                        Clicked="DisconnectButton_Clicked" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

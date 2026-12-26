@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BunkerGame.Client.Views.LoginView">
+
+    <ScrollView VerticalOptions="Center">
+        <Border HorizontalOptions="Center"
+                VerticalOptions="Center"
+                MaximumWidthRequest="400"
+                WidthRequest="380"
+                BackgroundColor="#1E293B"
+                Stroke="#334155"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14"
+                Padding="18">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="БУНКЕР"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#F59E0B"
+                       HorizontalTextAlignment="Center" />
+
+                <Label Text="Сетевая игра на 4 игрока • 2 места в бункере"
+                       FontSize="12"
+                       TextColor="#94A3B8"
+                       HorizontalTextAlignment="Center" />
+
+                <VerticalStackLayout Spacing="3">
+                    <Label Text="Никнейм" FontSize="12" TextColor="#CBD5E1" />
+                    <Entry x:Name="NameEntry"
+                           Placeholder="Введите имя (2–24 символа)"
+                           PlaceholderColor="#64748B"
+                           TextColor="#F8FAFC"
+                           BackgroundColor="#0F172A"
+                           Completed="ConnectButton_Clicked" />
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Grid.Column="0" Spacing="3">
+                        <Label Text="IP сервера" FontSize="12" TextColor="#CBD5E1" />
+                        <Entry x:Name="HostEntry"
+                               Text="127.0.0.1"
+                               TextColor="#F8FAFC"
+                               BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label Text="Порт" FontSize="12" TextColor="#CBD5E1" />
+                        <Entry x:Name="PortEntry"
+                               Text="8888"
+                               Keyboard="Numeric"
+                               TextColor="#F8FAFC"
+                               BackgroundColor="#0F172A" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Button x:Name="ConnectButton"
+                        Text="Войти в лобби"
+                        BackgroundColor="#F59E0B"
+                        TextColor="#0F172A"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        CornerRadius="8"
+                        HeightRequest="40"
+                        Clicked="ConnectButton_Clicked" />
+
+                <ActivityIndicator x:Name="ConnectIndicator"
+                                   IsRunning="False"
+                                   IsVisible="False"
+                                   Color="#F59E0B" />
+            </VerticalStackLayout>
+        </Border>
+    </ScrollView>
+</ContentView>

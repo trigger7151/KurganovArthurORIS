@@ -1,4 +1,3 @@
-using BunkerGame.Shared.Models;
 using BunkerGame.Shared.Protocol;
 using BunkerGame.Shared.Protocol.Payloads;
 
@@ -25,7 +24,7 @@ public class ChatMessageHandler : IMessageHandler
             return;
         }
 
-        if (!_context.Session.TryCreateChatMessage(client.PlayerId!, payload.Text, out ChatMessageDto? chatMessage, out string? error) || chatMessage is null)
+        if (!_context.Session.TryCreateChatMessage(client.PlayerId!, payload.Text, out ChatBroadcastPayload? chatMessage, out string? error) || chatMessage is null)
         {
             await _context.Connections.SendErrorAsync(client, error ?? "Не удалось отправить сообщение.");
             return;

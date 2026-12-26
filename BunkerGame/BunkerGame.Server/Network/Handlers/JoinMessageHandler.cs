@@ -31,14 +31,14 @@ public class JoinMessageHandler : IMessageHandler
             return;
         }
 
-        if (!_context.Session.TryJoin(payload.Name, payload.Email, out ServerPlayer? player, out string? error) || player is null)
+        if (!_context.Session.TryJoin(payload.Name, out ServerPlayer? player, out string? error) || player is null)
         {
             await _context.Connections.SendErrorAsync(client, error ?? "Не удалось войти в комнату.");
             return;
         }
 
         client.PlayerId = player.Id;
-        Console.WriteLine($"Игрок вошёл: {player.Name} ({player.Email}) [{player.Id}]");
+        Console.WriteLine($"Игрок вошёл: {player.Name} [{player.Id}]");
 
         await _context.Connections.SendToAsync(client, MessageType.Welcome, new WelcomePayload { PlayerId = player.Id });
         await _context.BroadcastGameStateAsync();

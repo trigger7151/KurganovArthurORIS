@@ -7,16 +7,14 @@ public class DiscussionTimer
 
     public void Start(CancellationToken serverToken, Func<Task<bool>> onTickAsync)
     {
-        CancellationTokenSource linkedCts;
         lock (_timerLock)
         {
             _timerCts?.Cancel();
             _timerCts?.Dispose();
             _timerCts = CancellationTokenSource.CreateLinkedTokenSource(serverToken);
-            linkedCts = _timerCts;
+            CancellationToken token = _timerCts.Token;
+            _ = Task.Run(() => RunLoopAsync(token, onTickAsync), token);
         }
-
-        _ = Task.Run(() => RunLoopAsync(linkedCts.Token, onTickAsync), linkedCts.Token);
     }
 
     public void Cancel()

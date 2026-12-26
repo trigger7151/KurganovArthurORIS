@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:BunkerGame.Client.Models"
+             x:Class="BunkerGame.Client.Views.GameView">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,*"
+              ColumnDefinitions="1.5*,*"
+              RowSpacing="8"
+              ColumnSpacing="8">
+
+            <Border x:Name="PhaseBannerBorder"
+                    Grid.Row="0"
+                    Grid.ColumnSpan="2"
+                    BackgroundColor="#1E293B"
+                    Stroke="#F59E0B"
+                    StrokeThickness="1.5"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="10,6">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                    <Border Grid.Column="0"
+                            BackgroundColor="#F59E0B"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 6"
+                            Padding="8,3"
+                            VerticalOptions="Center">
+                        <Label x:Name="RoundBadgeLabel"
+                               Text="РАУНД 1"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               TextColor="#0F172A" />
+                    </Border>
+
+                    <Label x:Name="GameStatusLabel"
+                           Grid.Column="1"
+                           Text="Подготовка..."
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#F8FAFC"
+                           VerticalTextAlignment="Center"
+                           LineBreakMode="TailTruncation" />
+
+                    <Border x:Name="TimerBadgeBorder"
+                            Grid.Column="2"
+                            IsVisible="False"
+                            BackgroundColor="#1D4ED8"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 6"
+                            Padding="9,3"
+                            VerticalOptions="Center">
+                        <Label x:Name="TimerLabel"
+                               Text="01:00"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#FFFFFF" />
+                    </Border>
+
+                    <Button Grid.Column="3"
+                            Text="Выйти"
+                            BackgroundColor="#334155"
+                            TextColor="#F8FAFC"
+                            FontSize="11"
+                            CornerRadius="6"
+                            HeightRequest="30"
+                            Padding="10,0"
+                            VerticalOptions="Center"
+                            Clicked="DisconnectButton_Clicked" />
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1"
+                  Grid.ColumnSpan="2"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="8">
+                <Border Grid.Column="0"
+                        BackgroundColor="#1E293B"
+                        Stroke="#7F1D1D"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="8,6">
+                    <VerticalStackLayout Spacing="2">
+                        <HorizontalStackLayout Spacing="6">
+                            <Label Text="КАТАСТРОФА:"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="#F87171" />
+                            <Label x:Name="DisasterTitleLabel"
+                                   FontSize="11"
+                                   FontAttributes="Bold"
+                                   TextColor="#F8FAFC" />
+                            <Label x:Name="DisasterDurationLabel"
+                                   FontSize="11"
+                                   TextColor="#FBBF24" />
+                        </HorizontalStackLayout>
+                        <Label x:Name="DisasterDescriptionLabel"
+                               FontSize="11"
+                               TextColor="#CBD5E1"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="#1E293B"
+                        Stroke="#065F46"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 8"
+                        Padding="8,6">
+                    <VerticalStackLayout Spacing="2">
+                        <HorizontalStackLayout Spacing="6">
+                            <Label Text="БУНКЕР:"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="#34D399" />
+                            <Label x:Name="BunkerMetaLabel"
+                                   FontSize="11"
+                                   FontAttributes="Bold"
+                                   TextColor="#F8FAFC" />
+                        </HorizontalStackLayout>
+                        <Label x:Name="BunkerFeaturesLabel"
+                               FontSize="11"
+                               TextColor="#CBD5E1"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Grid Grid.Row="2"
+                  Grid.Column="0"
+                  RowDefinitions="*,Auto"
+                  RowSpacing="8">
+
+                <Border Grid.Row="0"
+                        BackgroundColor="#1E293B"
+                        Stroke="#334155"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="8">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                        <Label Grid.Row="0"
+                               Text="Игроки и открытые характеристики"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#F8FAFC" />
+
+                        <ScrollView Grid.Row="1">
+                            <Grid x:Name="GamePlayersGrid"
+                                  ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="8"
+                                  RowSpacing="8" />
+                        </ScrollView>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1"
+                        BackgroundColor="#1E293B"
+                        Stroke="#334155"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="8">
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Ваши характеристики"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#F8FAFC" />
+                            <Label x:Name="HandHintLabel"
+                                   Grid.Column="1"
+                                   Text="Ожидайте своего хода"
+                                   FontSize="11"
+                                   TextColor="#94A3B8" />
+                        </Grid>
+
+                        <Grid x:Name="MyHandGrid"
+                              ColumnDefinitions="*,*,*"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="6"
+                              RowSpacing="6" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="2"
+                    Grid.Column="1"
+                    BackgroundColor="#1E293B"
+                    Stroke="#334155"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="8">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="6">
+                    <Label Grid.Row="0"
+                           Text="Чат обсуждения"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="#F8FAFC" />
+
+                    <CollectionView Grid.Row="1"
+                                    x:Name="GameChatCollectionView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:ChatViewItem">
+                                <VerticalStackLayout Margin="0,0,0,5" Spacing="1">
+                                    <Label Text="{Binding HeaderText}"
+                                           FontSize="10"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding HeaderColor}" />
+                                    <Label Text="{Binding Text}"
+                                           FontSize="11.5"
+                                           TextColor="{Binding TextColor}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                        <Entry x:Name="GameChatEntry"
+                               Grid.Column="0"
+                               Placeholder="Сообщение..."
+                               PlaceholderColor="#64748B"
+                               TextColor="#F8FAFC"
+                               BackgroundColor="#0F172A"
+                               FontSize="12"
+                               Completed="SendChatButton_Clicked" />
+
+                        <Button Grid.Column="1"
+                                Text="→"
+                                BackgroundColor="#3B82F6"
+                                TextColor="#FFFFFF"
+                                FontAttributes="Bold"
+                                CornerRadius="8"
+                                HeightRequest="36"
+                                WidthRequest="44"
+                                Clicked="SendChatButton_Clicked" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border x:Name="EliminationBannerBorder"
+                IsVisible="False"
+                Opacity="0"
+                InputTransparent="True"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                MaximumWidthRequest="420"
+                BackgroundColor="#7F1D1D"
+                Stroke="#FCA5A5"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 12"
+                Padding="18,12">
+            <VerticalStackLayout Spacing="4">
+                <Label x:Name="EliminationBannerTitle"
+                       Text="ИТОГИ ГОЛОСОВАНИЯ"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#FEF08A"
+                       HorizontalTextAlignment="Center" />
+                <Label x:Name="EliminationBannerText"
+                       FontSize="13"
+                       TextColor="#FFFFFF"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentView>

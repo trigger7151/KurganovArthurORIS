@@ -22,7 +22,7 @@ public class TcpGameClient : IDisposable
     public event Action<ProtocolMessage>? MessageReceived;
     public event Action<string>? Disconnected;
 
-    public async Task ConnectAsync(string host, int port, string name, string email)
+    public async Task ConnectAsync(string host, int port, string name)
     {
         Disconnect();
 
@@ -40,12 +40,12 @@ public class TcpGameClient : IDisposable
 
         _ = Task.Run(() => ListenLoopAsync(_cts.Token));
 
-        await SendJoinAsync(name, email);
+        await SendJoinAsync(name);
     }
 
-    public Task SendJoinAsync(string name, string email)
+    public Task SendJoinAsync(string name)
     {
-        return SendAsync(MessageType.Join, new JoinPayload { Name = name, Email = email });
+        return SendAsync(MessageType.Join, new JoinPayload { Name = name });
     }
 
     public Task SendSetReadyAsync(bool isReady)

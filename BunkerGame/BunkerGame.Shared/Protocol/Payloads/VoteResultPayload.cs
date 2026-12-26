@@ -1,6 +1,6 @@
-namespace BunkerGame.Shared.Models;
+namespace BunkerGame.Shared.Protocol.Payloads;
 
-public class VoteSummary
+public class VoteResultPayload
 {
     public Dictionary<string, int> VotesByPlayerId { get; set; } = new();
     public string? EliminatedPlayerId { get; set; }

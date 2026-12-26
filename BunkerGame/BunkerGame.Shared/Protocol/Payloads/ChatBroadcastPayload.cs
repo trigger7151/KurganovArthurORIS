@@ -1,6 +1,6 @@
-namespace BunkerGame.Shared.Models;
+namespace BunkerGame.Shared.Protocol.Payloads;
 
-public class ChatMessageDto
+public class ChatBroadcastPayload
 {
     public string SenderName { get; set; } = string.Empty;
     public string Text { get; set; } = string.Empty;

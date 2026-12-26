@@ -17,7 +17,7 @@
   * Багаж (`Baggage`)
   * Дополнительный факт (`Fact`)
 * **Ход раунда:**
-  1. **Лобби (`Lobby`)** — игроки входят по никнейму и email, подтверждают готовность. При 4/4 готовых партия стартует автоматически.
+  1. **Лобби (`Lobby`)** — игроки входят по никнейму, подтверждают готовность. При 4/4 готовых партия стартует автоматически.
   2. **Раскрытие (`Reveal`)** — живые игроки по очереди открывают по **2** свои скрытые характеристики.
   3. **Обсуждение (`Discussion`)** — запускается строгий серверный таймер на **60 секунд**, игроки общаются в чате.
   4. **Голосование (`Voting` / `Revote`)** — каждый живой игрок голосует за изгнание одного из остальных (за себя голосовать нельзя). При ничьей проводится 1 раунд переголосования среди лидеров; при повторной ничьей сервер случайно выбирает одного из лидеров.
@@ -32,8 +32,8 @@
 * **GUI:** `.NET MAUI` (`net10.0-windows10.0.19041.0`, unpackaged desktop app)
 * **Структура решения (`BunkerGame.slnx`):**
   * `BunkerGame.Shared` — общие модели данных и контракт TCP-протокола (`ProtocolMessage`, `MessageType`, `ProtocolSerializer`, `Payloads`).
-  * `BunkerGame.Server` — консольный TCP-сервер со слоистой архитектурой: транспорт (`TcpGameServer`, `ClientHandler`, `ConnectionManager`), диспетчер команд (`GameMessageRouter`, `GameServerContext`, `IMessageHandler` + 6 обработчиков), доменная логика (`GameSession`, `GameContentGenerator`, `DiscussionTimer`).
-  * `BunkerGame.Client` — десктопное приложение `.NET MAUI` с асинхронным `TcpGameClient` и неблокирующим интерфейсом.
+  * `BunkerGame.Server` — консольный TCP-сервер со слоистой архитектурой: транспорт (`TcpGameServer`, `ClientHandler`, `ConnectionManager`), диспетчер команд (`GameMessageRouter`, `GameServerContext`, `IMessageHandler` + 6 обработчиков), доменная логика (`GameSession`, `TurnManager`, `VotingManager`, `GameContentGenerator`, `DiscussionTimer`, `Outcomes/`).
+  * `BunkerGame.Client` — десктопное приложение `.NET MAUI` с асинхронным `TcpGameClient`, координатором `MainPage` и 4 отдельными `ContentView` в папке `Views/` (`LoginView`, `LobbyView`, `GameView`, `GameOverView`).
 
 ---
 
@@ -60,7 +60,7 @@
 #### Клиент → Сервер (6 типов)
 | Тип (`MessageType`) | Payload | Описание |
 | :--- | :--- | :--- |
-| `Join` | `JoinPayload` (`name`, `email`) | Вход в лобби с валидацией имени и почты. |
+| `Join` | `JoinPayload` (`name`) | Вход в лобби с валидацией имени. |
 | `SetReady` | `SetReadyPayload` (`isReady`) | Переключение готовности в лобби. |
 | `RevealCard` | `RevealCardPayload` (`category`) | Раскрытие одной скрытой характеристики в свой ход. |
 | `ChatMessage` | `ChatMessagePayload` (`text`) | Отправка сообщения в общий чат комнаты. |
@@ -73,9 +73,9 @@
 | `Welcome` | `WelcomePayload` (`playerId`) | Подтверждение входа и выдача ID игрока. |
 | `GameState` | `GameStatePayload` | Снимок публичного состояния: фаза, раунд, катастрофа, бункер, игроки (только открытые карты), чей ход, таймер, кандидаты. |
 | `PrivateHand` | `PrivateHandPayload` (`cards`) | Адресная отправка всех 6 личных карт конкретному игроку. |
-| `ChatBroadcast` | `ChatMessageDto` | Рассылка пользовательского или системного сообщения чата. |
+| `ChatBroadcast` | `ChatBroadcastPayload` | Рассылка пользовательского или системного сообщения чата. |
 | `TimerTick` | `TimerTickPayload` (`secondsLeft`) | Ежесекундное обновление серверного таймера обсуждения. |
-| `VoteResult` | `VoteSummary` | Итоги голосования (голоса, изгнанный игрок, ничья / случайный выбор). |
+| `VoteResult` | `VoteResultPayload` | Итоги голосования (голоса, изгнанный игрок, ничья / случайный выбор). |
 | `GameOver` | `GameOverPayload` | Списки победителей и изгнанных со всеми раскрытыми картами. |
 | `Error` | `ErrorPayload` (`message`) | Сообщение об ошибке валидации или протокола. |
 
@@ -139,7 +139,7 @@ $exe = ".\BunkerGame.Client\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Bunker
 ```
 
 ### Проверка полного цикла
-1. В каждом из 4 окон введите уникальный **Никнейм** и **Email** (IP `127.0.0.1`, порт `8888`) и нажмите **«Войти в лобби»**.
+1. В каждом из 4 окон введите уникальный **Никнейм** (IP `127.0.0.1`, порт `8888`) и нажмите **«Войти в лобби»**.
 2. Нажмите **«Я готов»** во всех 4 окнах — партия начнётся автоматически.
 3. По очереди откройте по 2 карты характеристик за каждого игрока (сработает анимация переворота).
 4. Обменяйтесь сообщениями в чате во время 60-секундного таймера обсуждения.

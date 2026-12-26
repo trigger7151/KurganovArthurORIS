@@ -1,4 +1,4 @@
-using BunkerGame.Server.Game;
+using BunkerGame.Server.Game.Outcomes;
 using BunkerGame.Server.Network.Handlers;
 using BunkerGame.Shared.Protocol;
 
@@ -55,9 +55,9 @@ public class GameMessageRouter
             _context.Timer.Cancel();
         }
 
-        if (outcome.VoteSummary is not null)
+        if (outcome.VoteResult is not null)
         {
-            await _context.Connections.BroadcastAsync(MessageType.VoteResult, outcome.VoteSummary);
+            await _context.Connections.BroadcastAsync(MessageType.VoteResult, outcome.VoteResult);
         }
 
         await _context.BroadcastGameStateAsync();
