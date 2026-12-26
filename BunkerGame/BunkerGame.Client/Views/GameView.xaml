@@ -127,7 +127,7 @@
 
             <Grid Grid.Row="2"
                   Grid.Column="0"
-                  RowDefinitions="*,Auto"
+                  RowDefinitions="*,*"
                   RowSpacing="8">
 
                 <Border Grid.Row="0"
@@ -159,8 +159,8 @@
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 10"
                         Padding="8">
-                    <VerticalStackLayout Spacing="6">
-                        <Grid ColumnDefinitions="*,Auto">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="6">
                             <Label Grid.Column="0"
                                    Text="Ваши характеристики"
                                    FontSize="12"
@@ -170,15 +170,18 @@
                                    Grid.Column="1"
                                    Text="Ожидайте своего хода"
                                    FontSize="11"
-                                   TextColor="#94A3B8" />
+                                   TextColor="#94A3B8"
+                                   LineBreakMode="TailTruncation" />
                         </Grid>
 
-                        <Grid x:Name="MyHandGrid"
-                              ColumnDefinitions="*,*,*"
-                              RowDefinitions="Auto,Auto"
-                              ColumnSpacing="6"
-                              RowSpacing="6" />
-                    </VerticalStackLayout>
+                        <ScrollView Grid.Row="1">
+                            <Grid x:Name="MyHandGrid"
+                                  ColumnDefinitions="*,*,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="6"
+                                  RowSpacing="6" />
+                        </ScrollView>
+                    </Grid>
                 </Border>
             </Grid>
 
